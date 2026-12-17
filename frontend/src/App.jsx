@@ -7,6 +7,7 @@ import Landing from './pages/Landing.jsx'
 
 const Login = lazy(() => import('./pages/Login.jsx'))
 const Trainee = lazy(() => import('./pages/Trainee.jsx'))
+const TraineePlan = lazy(() => import('./pages/TraineePlan.jsx'))
 const Coach = lazy(() => import('./pages/Coach.jsx'))
 const Admin = lazy(() => import('./pages/Admin.jsx'))
 
@@ -27,6 +28,7 @@ function App() {
               }
             >
               <Route path="/trainee" element={<Trainee />} />
+              <Route path="/trainee/plan" element={<TraineePlan />} />
             </Route>
 
             <Route

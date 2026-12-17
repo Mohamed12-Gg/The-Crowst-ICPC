@@ -2,7 +2,10 @@
 import { useAuth } from '../context/AuthContext.jsx'
 
 const links = {
-  trainee: [{ to: '/trainee', label: 'Dashboard' }],
+  trainee: [
+    { to: '/trainee', label: 'Dashboard' },
+    { to: '/trainee/plan', label: 'Plan' },
+  ],
   coach: [{ to: '/coach', label: 'Team' }],
   admin: [{ to: '/admin', label: 'Users' }],
 }
@@ -26,6 +29,7 @@ function AppLayout() {
             <NavLink
               key={link.to}
               to={link.to}
+              end
               className={({ isActive }) =>
                 `text-sm uppercase tracking-[0.2em] transition-colors duration-300 ${
                   isActive ? 'text-bone' : 'text-ash hover:text-bone'
