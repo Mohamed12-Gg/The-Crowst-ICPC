@@ -20,9 +20,24 @@ function AppLayout() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="relative isolate flex min-h-screen flex-col">
+      <img
+        src="/images/castle-stairs.webp"
+        alt=""
+        className="pointer-events-none fixed inset-0 -z-10 h-full w-full object-cover opacity-15"
+      />
+
       <header className="flex items-center justify-between border-b border-line bg-surface px-6 py-4">
-        <span className="font-display text-xl tracking-wide">The Crows</span>
+        <span className="flex items-center gap-3 font-display text-xl tracking-wide">
+          <img
+            src="/images/quill.webp"
+            alt=""
+            width="28"
+            height="28"
+            className="h-7 w-7 rotate-45 object-contain opacity-80 invert"
+          />
+          The Crows
+        </span>
 
         <nav className="flex items-center gap-6">
           {links[user.role].map((link) => (
