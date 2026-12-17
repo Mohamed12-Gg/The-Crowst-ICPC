@@ -1,0 +1,58 @@
+ import { lazy, Suspense } from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router'
+import { AuthProvider } from './context/AuthContext.jsx'
+import RequireRole from './components/RequireRole.jsx'
+import AppLayout from './components/AppLayout.jsx'
+import Landing from './pages/Landing.jsx'
+
+const Login = lazy(() => import('./pages/Login.jsx'))
+const Trainee = lazy(() => import('./pages/Trainee.jsx'))
+const Coach = lazy(() => import('./pages/Coach.jsx'))
+const Admin = lazy(() => import('./pages/Admin.jsx'))
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/" element={<Landing />} />
+            <Route path="/login" element={<Login />} />
+
+            <Route
+              element={
+                <RequireRole role="trainee">
+                  <AppLayout />
+                </RequireRole>
+              }
+            >
+              <Route path="/trainee" element={<Trainee />} />
+            </Route>
+
+            <Route
+              element={
+                <RequireRole role="coach">
+                  <AppLayout />
+                </RequireRole>
+              }
+            >
+              <Route path="/coach" element={<Coach />} />
+            </Route>
+
+            <Route
+              element={
+                <RequireRole role="admin">
+                  <AppLayout />
+                </RequireRole>
+              }
+            >
+              <Route path="/admin" element={<Admin />} />
+            </Route>
+          </Routes>
+        </Suspense>
+      </AuthProvider>
+    </BrowserRouter>
+  )
+}
+
+export default App

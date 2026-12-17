@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@import "@fontsource/cormorant-garamond/latin-500.css";
+@import "@fontsource/cormorant-garamond/latin-600.css";
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+
+@theme {
+  --color-night: #0A0A0B;
+  --color-surface: #141416;
+  --color-line: #2A2A2E;
+  --color-bone: #E8E4DC;
+  --color-ash: #8A8A90;
+  --color-steel: #3A3A40;
+
+  --radius-crow: 0.875rem;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-night);
+  color: var(--color-bone);
+}
+
+@layer components {
+  .btn-crow {
+    @apply rounded-full border border-bone/25 bg-steel/60 px-12 py-3 font-display text-lg font-semibold uppercase tracking-[0.3em] text-bone transition-colors duration-500 hover:bg-steel hover:border-bone/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone;
+  }
+}
