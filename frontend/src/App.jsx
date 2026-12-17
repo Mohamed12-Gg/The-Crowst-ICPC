@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router'
 import { AuthProvider } from './context/AuthContext.jsx'
+import { LanguageProvider } from './context/LanguageContext.jsx'
 import RequireRole from './components/RequireRole.jsx'
 import AppLayout from './components/AppLayout.jsx'
 import Landing from './pages/Landing.jsx'
@@ -15,6 +16,7 @@ const Admin = lazy(() => import('./pages/Admin.jsx'))
 function App() {
   return (
     <BrowserRouter>
+      <LanguageProvider>
       <AuthProvider>
         <Suspense fallback={null}>
           <Routes>
@@ -55,6 +57,7 @@ function App() {
           </Routes>
         </Suspense>
       </AuthProvider>
+      </LanguageProvider>
     </BrowserRouter>
   )
 }

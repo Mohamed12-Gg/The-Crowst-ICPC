@@ -1,17 +1,20 @@
- import { NavLink, Outlet, useNavigate } from 'react-router'
+import { NavLink, Outlet, useNavigate } from 'react-router'
 import { useAuth } from '../context/AuthContext.jsx'
+import { useLang } from '../context/LanguageContext.jsx'
+import LanguageToggle from './LanguageToggle.jsx'
 
 const links = {
   trainee: [
-    { to: '/trainee', label: 'Dashboard' },
-    { to: '/trainee/plan', label: 'Plan' },
+    { to: '/trainee', labelKey: 'nav.dashboard' },
+    { to: '/trainee/plan', labelKey: 'nav.plan' },
   ],
-  coach: [{ to: '/coach', label: 'Team' }],
-  admin: [{ to: '/admin', label: 'Users' }],
+  coach: [{ to: '/coach', labelKey: 'nav.team' }],
+  admin: [{ to: '/admin', labelKey: 'nav.users' }],
 }
 
 function AppLayout() {
   const { user, logout } = useAuth()
+  const { t } = useLang()
   const navigate = useNavigate()
 
   function handleLogout() {
@@ -36,7 +39,7 @@ function AppLayout() {
             height="28"
             className="h-7 w-7 rotate-45 object-contain opacity-80 invert"
           />
-          The Crows
+          {t('brand')}
         </span>
 
         <nav className="flex items-center gap-6">
@@ -51,18 +54,21 @@ function AppLayout() {
                 }`
               }
             >
-              {link.label}
+              {t(link.labelKey)}
             </NavLink>
           ))}
         </nav>
 
         <div className="flex items-center gap-4">
-          <span className="hidden text-sm text-ash md:inline">{user.email}</span>
+          <span dir="ltr" className="hidden text-sm text-ash md:inline">
+            {user.email}
+          </span>
+          <LanguageToggle />
           <button
             onClick={handleLogout}
             className="text-sm uppercase tracking-[0.2em] text-ash transition-colors duration-300 hover:text-bone"
           >
-            Sign out
+            {t('nav.signOut')}
           </button>
         </div>
       </header>
