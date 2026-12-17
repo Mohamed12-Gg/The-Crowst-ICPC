@@ -1,4 +1,4 @@
- import { lazy, Suspense } from 'react'
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router'
 import { AuthProvider } from './context/AuthContext.jsx'
 import RequireRole from './components/RequireRole.jsx'
@@ -6,6 +6,7 @@ import AppLayout from './components/AppLayout.jsx'
 import Landing from './pages/Landing.jsx'
 
 const Login = lazy(() => import('./pages/Login.jsx'))
+const Register = lazy(() => import('./pages/Register.jsx'))
 const Trainee = lazy(() => import('./pages/Trainee.jsx'))
 const TraineePlan = lazy(() => import('./pages/TraineePlan.jsx'))
 const Coach = lazy(() => import('./pages/Coach.jsx'))
@@ -19,6 +20,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
 
             <Route
               element={

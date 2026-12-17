@@ -1,4 +1,4 @@
- import { createContext, useContext, useState } from 'react'
+import { createContext, useContext, useState } from 'react'
 
 const AuthContext = createContext(null)
 
@@ -16,12 +16,17 @@ export function AuthProvider({ children }) {
     return role
   }
 
+  function register(name, email) {
+    // Sign-up ALWAYS creates a trainee. The user never chooses the role.
+    setUser({ name, email, role: 'trainee' })
+  }
+
   function logout() {
     setUser(null)
   }
 
   return (
-    <AuthContext.Provider value={{ user, login, logout }}>
+    <AuthContext.Provider value={{ user, login, register, logout }}>
       {children}
     </AuthContext.Provider>
   )
