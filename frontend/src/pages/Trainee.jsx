@@ -1,14 +1,6 @@
  import { mockTopics } from '../data/mockTrainee.js'
 import WeaknessChart from '../components/WeaknessChart.jsx'
-
-function Stat({ label, value }) {
-  return (
-    <div className="rounded-crow border border-line bg-surface p-5">
-      <p className="text-xs uppercase tracking-[0.2em] text-ash">{label}</p>
-      <p className="mt-2 font-display text-4xl font-semibold">{value}</p>
-    </div>
-  )
-}
+import Stat from '../components/Stat.jsx'
 
 function Trainee() {
   const solved = mockTopics.reduce((sum, t) => sum + t.solved, 0)
