@@ -1,4 +1,4 @@
-@import "tailwindcss";
+ @import "tailwindcss";
 @import "@fontsource/cormorant-garamond/latin-500.css";
 @import "@fontsource/cormorant-garamond/latin-600.css";
 @import "@fontsource/inter/latin-400.css";
@@ -21,6 +21,7 @@
 body {
   background-color: var(--color-night);
   color: var(--color-bone);
+  color-scheme: dark;
 }
 
 @layer components {
