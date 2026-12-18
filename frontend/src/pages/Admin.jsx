@@ -6,7 +6,7 @@ import AsyncView from '../components/AsyncView.jsx'
 import Stat from '../components/Stat.jsx'
 
 const selectClass =
-  'rounded-full border border-line bg-night px-3 py-1.5 text-sm text-bone transition-colors duration-300 focus:border-bone focus:outline-none'
+  'rounded-full border border-line bg-night px-3 py-2 text-sm text-bone transition-colors duration-300 focus:border-bone focus:outline-none'
 
 function UsersPanel({ initialUsers }) {
   const [users, setUsers] = useState(initialUsers)
@@ -22,7 +22,7 @@ function UsersPanel({ initialUsers }) {
 
   return (
     <>
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-8 grid gap-4 grid-cols-2 lg:grid-cols-4">
         <Stat label={t('stat.users')} value={users.length} />
         <Stat label={t('stat.coaches')} value={coaches.length} />
         <Stat label={t('stat.trainees')} value={trainees.length} />
@@ -113,7 +113,7 @@ function UsersPanel({ initialUsers }) {
                               status: isSuspended ? 'active' : 'suspended',
                             })
                           }
-                          className="rounded-full border border-bone/25 px-4 py-1.5 text-xs uppercase tracking-[0.15em] text-bone transition-colors duration-300 hover:border-bone/50 hover:bg-steel"
+                          className="rounded-full border border-bone/25 px-4 py-2 text-xs uppercase tracking-[0.15em] text-bone transition-colors duration-300 hover:border-bone/50 hover:bg-steel"
                         >
                           {isSuspended ? t('admin.activate') : t('admin.suspend')}
                         </button>

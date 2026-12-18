@@ -6,7 +6,7 @@ function AuthLayout({ title, subtitle, children }) {
   const { t } = useLang()
 
   return (
-    <main className="relative min-h-screen overflow-hidden">
+    <main className="relative min-h-dvh overflow-hidden">
       <img
         src="/images/ravens-tower.webp"
         alt=""
@@ -15,7 +15,7 @@ function AuthLayout({ title, subtitle, children }) {
       <div className="absolute end-6 top-6 z-20">
         <LanguageToggle />
       </div>
-      <div className="relative z-10 mx-auto grid min-h-screen max-w-6xl items-center gap-12 px-6 py-12 md:grid-cols-2">
+      <div className="relative z-10 mx-auto grid min-h-dvh max-w-6xl items-center gap-12 px-6 py-12 md:grid-cols-2">
         <div className="flex flex-col gap-4">
           <Link
             to="/"

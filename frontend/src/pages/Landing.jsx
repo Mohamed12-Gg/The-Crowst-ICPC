@@ -6,7 +6,7 @@ function Landing() {
   const { t } = useLang()
 
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden">
+    <main className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden">
       <img
         src="/images/raven-lone.webp"
         alt=""

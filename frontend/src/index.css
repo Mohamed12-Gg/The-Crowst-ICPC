@@ -51,7 +51,7 @@ body::after {
 
 @layer components {
   .btn-crow {
-    @apply rounded-full border border-bone/25 bg-steel/60 px-12 py-3 font-display text-lg font-semibold uppercase tracking-[0.3em] text-bone transition-colors duration-500 hover:bg-steel hover:border-bone/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone;
+    @apply rounded-full border border-bone/25 bg-steel/60 px-6 py-3 font-display text-base font-semibold uppercase tracking-[0.2em] sm:px-12 sm:text-lg sm:tracking-[0.3em] text-bone transition-colors duration-500 hover:bg-steel hover:border-bone/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone;
   }
 }
 /* Arabic: slightly larger text, and no letter-spacing (it breaks connected letters) */

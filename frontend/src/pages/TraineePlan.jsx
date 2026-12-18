@@ -31,7 +31,7 @@ function TraineePlan() {
           <h2 className="mb-4 text-xs uppercase tracking-[0.2em] text-ash">
             {t('plan.weekly')}
           </h2>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-3 grid-cols-2 lg:grid-cols-4">
             {week.map((d) => (
               <div
                 key={d.day}

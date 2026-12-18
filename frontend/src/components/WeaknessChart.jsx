@@ -17,6 +17,23 @@ const STEEL = '#3A3A40'
 const LINE = '#2A2A2E'
 const ASH = '#8A8A90'
 
+// Splits a long label into several short lines (Chart.js draws an array as multi-line)
+function wrapLabel(text, max = 14) {
+  const lines = []
+  let line = ''
+  for (const word of text.split(' ')) {
+    const next = line ? `${line} ${word}` : word
+    if (next.length > max && line) {
+      lines.push(line)
+      line = word
+    } else {
+      line = next
+    }
+  }
+  if (line) lines.push(line)
+  return lines
+}
+
 function WeaknessChart({ topics, rtl, ariaLabel }) {
   const canvasRef = useRef(null)
 
@@ -26,7 +43,7 @@ function WeaknessChart({ topics, rtl, ariaLabel }) {
     const chart = new Chart(canvasRef.current, {
       type: 'bar',
       data: {
-        labels: sorted.map((topic) => topic.label),
+        labels: sorted.map((topic) => wrapLabel(topic.label)),
         datasets: [
           {
             data: sorted.map((topic) => topic.weakness),
@@ -64,7 +81,7 @@ function WeaknessChart({ topics, rtl, ariaLabel }) {
   }, [topics, rtl])
 
   return (
-    <div className="h-[420px]">
+    <div className="h-[440px]">
       <canvas ref={canvasRef} role="img" aria-label={ariaLabel} />
     </div>
   )
