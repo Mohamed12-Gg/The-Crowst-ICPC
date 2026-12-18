@@ -1,4 +1,4 @@
-import { getPlan } from '../api/mock.js'
+import { getPlan } from '../api/client.js'
 import { useAsync } from '../hooks/useAsync.js'
 import { useLang } from '../context/LanguageContext.jsx'
 import AsyncView from '../components/AsyncView.jsx'

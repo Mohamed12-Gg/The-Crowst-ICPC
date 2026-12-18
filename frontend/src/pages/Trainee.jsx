@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { getTopics } from '../api/mock.js'
+import { getTopics } from '../api/client.js'
 import { useAsync } from '../hooks/useAsync.js'
 import { useLang } from '../context/LanguageContext.jsx'
 import AsyncView from '../components/AsyncView.jsx'
