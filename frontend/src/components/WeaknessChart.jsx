@@ -1,4 +1,4 @@
- import { useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import {
   Chart,
   BarController,
@@ -9,13 +9,15 @@ import {
 } from 'chart.js'
 
 Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip)
+Chart.defaults.font.family = '"Inter", "IBM Plex Sans Arabic", system-ui, sans-serif'
+Chart.defaults.font.size = 13
 
 const BONE = '#E8E4DC'
 const STEEL = '#3A3A40'
 const LINE = '#2A2A2E'
 const ASH = '#8A8A90'
 
-function WeaknessChart({ topics }) {
+function WeaknessChart({ topics, rtl, ariaLabel }) {
   const canvasRef = useRef(null)
 
   useEffect(() => {
@@ -24,10 +26,10 @@ function WeaknessChart({ topics }) {
     const chart = new Chart(canvasRef.current, {
       type: 'bar',
       data: {
-        labels: sorted.map((t) => t.name),
+        labels: sorted.map((topic) => topic.label),
         datasets: [
           {
-            data: sorted.map((t) => t.weakness),
+            data: sorted.map((topic) => topic.weakness),
             backgroundColor: sorted.map((_, i) => (i < 3 ? BONE : STEEL)),
             borderRadius: 6,
             borderSkipped: false,
@@ -38,19 +40,32 @@ function WeaknessChart({ topics }) {
         indexAxis: 'y',
         responsive: true,
         maintainAspectRatio: false,
+        plugins: {
+          tooltip: { rtl, textDirection: rtl ? 'rtl' : 'ltr' },
+        },
         scales: {
-          x: { min: 0, max: 100, grid: { color: LINE }, ticks: { color: ASH } },
-          y: { grid: { display: false }, ticks: { color: BONE } },
+          x: {
+            min: 0,
+            max: 100,
+            reverse: rtl,
+            grid: { color: LINE },
+            ticks: { color: ASH },
+          },
+          y: {
+            position: rtl ? 'right' : 'left',
+            grid: { display: false },
+            ticks: { color: BONE },
+          },
         },
       },
     })
 
     return () => chart.destroy()
-  }, [topics])
+  }, [topics, rtl])
 
   return (
     <div className="h-[420px]">
-      <canvas ref={canvasRef} role="img" aria-label="Weakness score per topic" />
+      <canvas ref={canvasRef} role="img" aria-label={ariaLabel} />
     </div>
   )
 }

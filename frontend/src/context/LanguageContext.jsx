@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import { translations } from '../i18n/translations.js'
 
 const LanguageContext = createContext(null)
@@ -26,20 +26,30 @@ export function LanguageProvider({ children }) {
     }
   }, [lang])
 
-  function t(key, vars = {}) {
-    let text = translations[lang][key] ?? translations.en[key] ?? key
-    for (const [name, value] of Object.entries(vars)) {
-      text = text.replace(`{${name}}`, value)
-    }
-    return text
-  }
+  // t('key', { n: 3 }) -> translated text with {n} replaced
+  const t = useCallback(
+    (key, vars = {}) => {
+      let text = translations[lang][key] ?? translations.en[key] ?? key
+      for (const [name, value] of Object.entries(vars)) {
+        text = text.replace(`{${name}}`, value)
+      }
+      return text
+    },
+    [lang],
+  )
+
+  // tr('topic', 'Graphs') -> translated value, or the value itself if there is no translation
+  const tr = useCallback(
+    (prefix, value) => translations[lang][`${prefix}.${value}`] ?? value,
+    [lang],
+  )
 
   function toggleLang() {
     setLang(lang === 'en' ? 'ar' : 'en')
   }
 
   return (
-    <LanguageContext.Provider value={{ lang, t, toggleLang }}>
+    <LanguageContext.Provider value={{ lang, t, tr, toggleLang }}>
       {children}
     </LanguageContext.Provider>
   )
