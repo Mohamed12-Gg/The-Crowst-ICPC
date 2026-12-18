@@ -1,13 +1,15 @@
 import { useState } from 'react'
-import { mockUsers } from '../data/mockUsers.js'
+import { getUsers } from '../api/mock.js'
+import { useAsync } from '../hooks/useAsync.js'
 import { useLang } from '../context/LanguageContext.jsx'
+import AsyncView from '../components/AsyncView.jsx'
 import Stat from '../components/Stat.jsx'
 
 const selectClass =
   'rounded-full border border-line bg-night px-3 py-1.5 text-sm text-bone transition-colors duration-300 focus:border-bone focus:outline-none'
 
-function Admin() {
-  const [users, setUsers] = useState(mockUsers)
+function UsersPanel({ initialUsers }) {
+  const [users, setUsers] = useState(initialUsers)
   const { t } = useLang()
 
   function updateUser(id, changes) {
@@ -19,12 +21,7 @@ function Admin() {
   const suspended = users.filter((u) => u.status === 'suspended')
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-10">
-      <h1 className="font-display text-4xl font-semibold md:text-5xl">
-        {t('admin.title')}
-      </h1>
-      <p className="mt-2 max-w-xl text-ash">{t('admin.subtitle')}</p>
-
+    <>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label={t('stat.users')} value={users.length} />
         <Stat label={t('stat.coaches')} value={coaches.length} />
@@ -129,6 +126,30 @@ function Admin() {
           </table>
         </div>
       </section>
+    </>
+  )
+}
+
+function Admin() {
+  const { t } = useLang()
+  const { data, loading, error, reload } = useAsync(getUsers)
+
+  return (
+    <main className="mx-auto max-w-6xl px-6 py-10">
+      <h1 className="font-display text-4xl font-semibold md:text-5xl">
+        {t('admin.title')}
+      </h1>
+      <p className="mt-2 max-w-xl text-ash">{t('admin.subtitle')}</p>
+
+      <AsyncView
+        loading={loading}
+        error={error}
+        onRetry={reload}
+        empty={data !== null && data.length === 0}
+        emptyMessage={t('empty.users')}
+      >
+        <UsersPanel initialUsers={data} />
+      </AsyncView>
     </main>
   )
 }

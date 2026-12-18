@@ -1,20 +1,24 @@
 import { useMemo } from 'react'
-import { mockTopics } from '../data/mockTrainee.js'
+import { getTopics } from '../api/mock.js'
+import { useAsync } from '../hooks/useAsync.js'
 import { useLang } from '../context/LanguageContext.jsx'
+import AsyncView from '../components/AsyncView.jsx'
 import WeaknessChart from '../components/WeaknessChart.jsx'
 import Stat from '../components/Stat.jsx'
 
 function Trainee() {
   const { lang, t, tr } = useLang()
+  const { data, loading, error, reload } = useAsync(getTopics)
 
   const chartTopics = useMemo(
-    () => mockTopics.map((topic) => ({ ...topic, label: tr('topic', topic.name) })),
-    [tr],
+    () => (data ?? []).map((topic) => ({ ...topic, label: tr('topic', topic.name) })),
+    [data, tr],
   )
 
-  const solved = mockTopics.reduce((sum, topic) => sum + topic.solved, 0)
-  const attempted = mockTopics.reduce((sum, topic) => sum + topic.attempted, 0)
-  const rate = Math.round((solved / attempted) * 100)
+  const topics = data ?? []
+  const solved = topics.reduce((sum, topic) => sum + topic.solved, 0)
+  const attempted = topics.reduce((sum, topic) => sum + topic.attempted, 0)
+  const rate = attempted ? Math.round((solved / attempted) * 100) : 0
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
@@ -23,22 +27,30 @@ function Trainee() {
       </h1>
       <p className="mt-2 max-w-xl text-ash">{t('trainee.subtitle')}</p>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
-        <Stat label={t('stat.solved')} value={solved} />
-        <Stat label={t('stat.attempts')} value={attempted} />
-        <Stat label={t('stat.rate')} value={<span dir="ltr">{rate}%</span>} />
-      </div>
+      <AsyncView
+        loading={loading}
+        error={error}
+        onRetry={reload}
+        empty={data !== null && data.length === 0}
+        emptyMessage={t('empty.topics')}
+      >
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          <Stat label={t('stat.solved')} value={solved} />
+          <Stat label={t('stat.attempts')} value={attempted} />
+          <Stat label={t('stat.rate')} value={<span dir="ltr">{rate}%</span>} />
+        </div>
 
-      <section className="mt-6 rounded-crow border border-line bg-surface p-6">
-        <h2 className="mb-4 text-xs uppercase tracking-[0.2em] text-ash">
-          {t('trainee.chartTitle')}
-        </h2>
-        <WeaknessChart
-          topics={chartTopics}
-          rtl={lang === 'ar'}
-          ariaLabel={t('trainee.chartAria')}
-        />
-      </section>
+        <section className="mt-6 rounded-crow border border-line bg-surface p-6">
+          <h2 className="mb-4 text-xs uppercase tracking-[0.2em] text-ash">
+            {t('trainee.chartTitle')}
+          </h2>
+          <WeaknessChart
+            topics={chartTopics}
+            rtl={lang === 'ar'}
+            ariaLabel={t('trainee.chartAria')}
+          />
+        </section>
+      </AsyncView>
     </main>
   )
 }

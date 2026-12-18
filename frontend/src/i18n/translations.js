@@ -109,6 +109,15 @@ export const translations = {
     'admin.activate': 'Activate',
     'admin.roleOf': 'Role of {name}',
     'admin.coachOf': 'Coach of {name}',
+
+    'state.errorTitle': 'The ravens lost the trail',
+    'state.errorBody': 'Something went wrong while loading. Try again.',
+    'state.retry': 'Try again',
+    'state.loading': 'Loading',
+    'empty.topics': 'No attempts yet. The ravens are waiting.',
+    'empty.plan': 'No plan yet. Link your Codeforces account to get one.',
+    'empty.team': 'No trainees yet. Ask an admin to assign some to you.',
+    'empty.users': 'No users yet.',
   },
   ar: {
     brand: 'The Crows',
@@ -220,5 +229,14 @@ export const translations = {
     'admin.activate': 'تفعيل',
     'admin.roleOf': 'دور {name}',
     'admin.coachOf': 'مدرب {name}',
+
+    'state.errorTitle': 'ضاع أثر الغربان',
+    'state.errorBody': 'حدث خطأ أثناء التحميل. حاول مرة أخرى.',
+    'state.retry': 'حاول مرة أخرى',
+    'state.loading': 'جارٍ التحميل',
+    'empty.topics': 'لا توجد محاولات بعد. الغربان في الانتظار.',
+    'empty.plan': 'لا توجد خطة بعد. اربط حسابك على Codeforces للحصول على واحدة.',
+    'empty.team': 'لا يوجد متدربون بعد. اطلب من المسؤول تعيين بعضهم لك.',
+    'empty.users': 'لا يوجد مستخدمون بعد.',
   },
 }
