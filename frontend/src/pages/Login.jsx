@@ -9,19 +9,28 @@ function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
   const { login } = useAuth()
   const { t } = useLang()
   const navigate = useNavigate()
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
     if (!email || !password) {
       setError('login.errorEmpty')
       return
     }
     setError('')
-    const role = login(email)
-    navigate(`/${role}`)
+    setBusy(true)
+    try {
+      const user = await login(email, password)
+      navigate(`/${user.role}`)
+    } catch (err) {
+      // a translation key or a plain message; t() passes unknown keys through
+      setError(err.message || 'login.errorEmpty')
+    } finally {
+      setBusy(false)
+    }
   }
 
   return (
@@ -54,7 +63,11 @@ function Login() {
           </p>
         )}
 
-        <button type="submit" className="btn-crow mt-2">
+        <button
+          type="submit"
+          disabled={busy}
+          className="btn-crow mt-2 disabled:cursor-not-allowed disabled:opacity-60"
+        >
           {t('login.submit')}
         </button>
 
