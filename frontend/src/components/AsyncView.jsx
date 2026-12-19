@@ -1,4 +1,8 @@
+import { Link } from 'react-router'
 import { useLang } from '../context/LanguageContext.jsx'
+
+const actionClass =
+  'mt-2 rounded-full border border-bone/25 px-6 py-2 text-xs uppercase tracking-[0.2em] text-bone transition-colors duration-300 hover:border-bone/50 hover:bg-steel'
 
 function Skeleton({ className = '' }) {
   return (
@@ -9,7 +13,7 @@ function Skeleton({ className = '' }) {
   )
 }
 
-function StateMessage({ title, body, actionLabel, onAction, alert = false }) {
+function StateMessage({ title, body, actionLabel, onAction, actionTo, alert = false }) {
   return (
     <div
       role={alert ? 'alert' : 'status'}
@@ -18,18 +22,29 @@ function StateMessage({ title, body, actionLabel, onAction, alert = false }) {
       <p className="font-display text-2xl">{title}</p>
       {body && <p className="max-w-md text-sm text-ash">{body}</p>}
       {onAction && (
-        <button
-          onClick={onAction}
-          className="mt-2 rounded-full border border-bone/25 px-6 py-2 text-xs uppercase tracking-[0.2em] text-bone transition-colors duration-300 hover:border-bone/50 hover:bg-steel"
-        >
+        <button onClick={onAction} className={actionClass}>
           {actionLabel}
         </button>
+      )}
+      {actionTo && (
+        <Link to={actionTo} className={actionClass}>
+          {actionLabel}
+        </Link>
       )}
     </div>
   )
 }
 
-function AsyncView({ loading, error, onRetry, empty, emptyMessage, children }) {
+function AsyncView({
+  loading,
+  error,
+  onRetry,
+  empty,
+  emptyMessage,
+  emptyTo,
+  emptyActionLabel,
+  children,
+}) {
   const { t } = useLang()
 
   if (loading) {
@@ -59,7 +74,13 @@ function AsyncView({ loading, error, onRetry, empty, emptyMessage, children }) {
   }
 
   if (empty) {
-    return <StateMessage title={emptyMessage} />
+    return (
+      <StateMessage
+        title={emptyMessage}
+        actionTo={emptyTo}
+        actionLabel={emptyActionLabel}
+      />
+    )
   }
 
   return children

@@ -26,6 +26,8 @@ function TraineePlan() {
         onRetry={reload}
         empty={data !== null && week.length === 0 && recommendations.length === 0}
         emptyMessage={t('empty.plan')}
+        emptyTo="/trainee/link"
+        emptyActionLabel={t('link.cta')}
       >
         <section className="mt-8">
           <h2 className="mb-4 text-xs uppercase tracking-[0.2em] text-ash">

@@ -31,6 +31,8 @@ function Trainee() {
         onRetry={reload}
         empty={data !== null && topics.length === 0}
         emptyMessage={t('empty.topics')}
+        emptyTo="/trainee/link"
+        emptyActionLabel={t('link.cta')}
       >
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           <Stat label={t('stat.solved')} value={stats?.solved ?? 0} />

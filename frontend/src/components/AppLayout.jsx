@@ -7,6 +7,7 @@ const links = {
   trainee: [
     { to: '/trainee', labelKey: 'nav.dashboard' },
     { to: '/trainee/plan', labelKey: 'nav.plan' },
+    { to: '/trainee/link', labelKey: 'nav.link' },
   ],
   coach: [{ to: '/coach', labelKey: 'nav.team' }],
   admin: [{ to: '/admin', labelKey: 'nav.users' }],
@@ -42,7 +43,7 @@ function AppLayout() {
           {t('brand')}
         </span>
 
-        <nav className="order-last flex w-full items-center justify-center gap-2 md:order-none md:w-auto">
+        <nav className="order-last flex w-full flex-wrap items-center justify-center gap-2 md:order-none md:w-auto">
           {links[user.role].map((link) => (
             <NavLink
               key={link.to}

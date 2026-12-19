@@ -104,6 +104,16 @@ export async function getPlan() {
   return { week, recommendations };
 }
 
+// ---------- link a Codeforces account ----------
+export async function linkHandle(handle) {
+  const r = await request('/api/me/handle', { method: 'POST', body: JSON.stringify({ handle }) });
+  return { handle: r.handle, token: r.verify?.token ?? '' };
+}
+
+export const verifyHandle = () => request('/api/me/handle/verify', { method: 'POST' });
+
+export const syncHandle = () => request('/api/me/sync', { method: 'POST' });
+
 // ---------- coach ----------
 // shape: [{ id, name, handle, solvedWeek, lastActiveDays, weakest }]
 export async function getTeam() {
@@ -158,4 +168,4 @@ export async function assignCoach(traineeId, coachId) {
   });
 }
 
-export default { login, signup, logout, me, getTopics, getPlan, getTeam, getUsers, createUser, setUserRole, assignCoach };
+export default { login, signup, logout, me, getTopics, getPlan, getTeam, getUsers, createUser, setUserRole, assignCoach, linkHandle, verifyHandle, syncHandle };
