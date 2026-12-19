@@ -5,21 +5,24 @@ import AsyncView from '../components/AsyncView.jsx'
 import Stat from '../components/Stat.jsx'
 
 const SILENT_AFTER_DAYS = 5
+// null means the trainee never synced, which counts as silent
+const isSilentDays = (days) => days === null || days >= SILENT_AFTER_DAYS
 
 function Coach() {
   const { t, tr } = useLang()
   const { data, loading, error, reload } = useAsync(getTeam)
 
   function lastSeen(days) {
+    if (days === null) return t('time.never')
     if (days === 0) return t('time.today')
     if (days === 1) return t('time.yesterday')
     return t('time.daysAgo', { n: days })
   }
 
   const team = data ?? []
-  const silent = team.filter((s) => s.lastActiveDays >= SILENT_AFTER_DAYS)
+  const silent = team.filter((s) => isSilentDays(s.lastActiveDays))
   const active = team.length - silent.length
-  const sorted = [...team].sort((a, b) => b.lastActiveDays - a.lastActiveDays)
+  const sorted = [...team].sort((a, b) => (b.lastActiveDays ?? 9999) - (a.lastActiveDays ?? 9999))
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
@@ -74,7 +77,7 @@ function Coach() {
               </thead>
               <tbody>
                 {sorted.map((s) => {
-                  const isSilent = s.lastActiveDays >= SILENT_AFTER_DAYS
+                  const isSilent = isSilentDays(s.lastActiveDays)
                   return (
                     <tr key={s.id} className="border-b border-line last:border-0">
                       <td className="py-4">

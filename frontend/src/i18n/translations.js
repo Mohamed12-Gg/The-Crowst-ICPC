@@ -25,6 +25,8 @@ export const translations = {
     'register.errorEmpty': 'Fill in all the fields.',
     'register.errorShort': 'Password must be at least 8 characters.',
     'register.errorMatch': 'Passwords do not match.',
+    'register.errorLong': 'Password must be at most 72 characters.',
+    'register.errorTooLong': 'One of the fields is too long.',
 
     'nav.dashboard': 'Dashboard',
     'nav.plan': 'Plan',
@@ -109,6 +111,8 @@ export const translations = {
     'admin.activate': 'Activate',
     'admin.roleOf': 'Role of {name}',
     'admin.coachOf': 'Coach of {name}',
+    'time.never': 'Never synced',
+    'admin.actionError': 'Could not save that change. Try again.',
 
     'state.errorTitle': 'The ravens lost the trail',
     'state.errorBody': 'Something went wrong while loading. Try again.',
@@ -145,6 +149,8 @@ export const translations = {
     'register.errorEmpty': 'املأ جميع الحقول.',
     'register.errorShort': 'يجب ألا تقل كلمة المرور عن 8 أحرف.',
     'register.errorMatch': 'كلمتا المرور غير متطابقتين.',
+    'register.errorLong': 'يجب ألا تزيد كلمة المرور عن 72 حرفاً.',
+    'register.errorTooLong': 'أحد الحقول أطول من المسموح.',
 
     'nav.dashboard': 'لوحتي',
     'nav.plan': 'الخطة',
@@ -229,6 +235,8 @@ export const translations = {
     'admin.activate': 'تفعيل',
     'admin.roleOf': 'دور {name}',
     'admin.coachOf': 'مدرب {name}',
+    'time.never': 'لم تتم المزامنة',
+    'admin.actionError': 'تعذّر حفظ التغيير. حاول مرة أخرى.',
 
     'state.errorTitle': 'ضاع أثر الغربان',
     'state.errorBody': 'حدث خطأ أثناء التحميل. حاول مرة أخرى.',

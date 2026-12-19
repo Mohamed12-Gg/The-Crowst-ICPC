@@ -10,15 +10,13 @@ function Trainee() {
   const { lang, t, tr } = useLang()
   const { data, loading, error, reload } = useAsync(getTopics)
 
-  const chartTopics = useMemo(
-    () => (data ?? []).map((topic) => ({ ...topic, label: tr('topic', topic.name) })),
-    [data, tr],
-  )
+  const topics = useMemo(() => data?.topics ?? [], [data])
+  const stats = data?.stats
 
-  const topics = data ?? []
-  const solved = topics.reduce((sum, topic) => sum + topic.solved, 0)
-  const attempted = topics.reduce((sum, topic) => sum + topic.attempted, 0)
-  const rate = attempted ? Math.round((solved / attempted) * 100) : 0
+  const chartTopics = useMemo(
+    () => topics.map((topic) => ({ ...topic, label: tr('topic', topic.name) })),
+    [topics, tr],
+  )
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
@@ -31,13 +29,16 @@ function Trainee() {
         loading={loading}
         error={error}
         onRetry={reload}
-        empty={data !== null && data.length === 0}
+        empty={data !== null && topics.length === 0}
         emptyMessage={t('empty.topics')}
       >
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          <Stat label={t('stat.solved')} value={solved} />
-          <Stat label={t('stat.attempts')} value={attempted} />
-          <Stat label={t('stat.rate')} value={<span dir="ltr">{rate}%</span>} />
+          <Stat label={t('stat.solved')} value={stats?.solved ?? 0} />
+          <Stat label={t('stat.attempts')} value={stats?.attempts ?? 0} />
+          <Stat
+            label={t('stat.rate')}
+            value={<span dir="ltr">{stats?.successRate ?? 0}%</span>}
+          />
         </div>
 
         <section className="mt-6 rounded-crow border border-line bg-surface p-6">
