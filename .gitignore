@@ -8,3 +8,9 @@ data.sqlite-shm
 !.env.example
 *.tar.gz
 dist/
+
+.env
+.env.*
+!.env.example
+*.tar.gz
+dist/
