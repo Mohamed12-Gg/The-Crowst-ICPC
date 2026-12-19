@@ -27,6 +27,9 @@ const ERROR_TEXT = {
   invalid_token: 'Your session expired. Sign in again.',
   user_gone: 'That account no longer exists.',
   forbidden: 'You do not have access to this page.',
+  fields_missing: 'Fill in all the fields.',
+  bad_email: 'Enter a valid email address.',
+  bad_name: 'Enter your name.',
 }
 
 function toUser(apiUser) {
@@ -43,7 +46,7 @@ function toUser(apiUser) {
 
 function messageOf(error) {
   const code = error?.body?.error ?? error?.message
-  return ERROR_TEXT[code] ?? code ?? 'Something went wrong. Try again.'
+  return ERROR_TEXT[code] ?? 'Something went wrong. Try again.'
 }
 
 export function AuthProvider({ children }) {

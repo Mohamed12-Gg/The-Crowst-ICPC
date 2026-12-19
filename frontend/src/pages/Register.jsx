@@ -11,11 +11,12 @@ function Register() {
   const [password, setPassword] = useState('')
   const [confirm, setConfirm] = useState('')
   const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
   const { register } = useAuth()
   const { t } = useLang()
   const navigate = useNavigate()
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
     if (!name || !email || !password || !confirm) {
       setError('register.errorEmpty')
@@ -30,8 +31,15 @@ function Register() {
       return
     }
     setError('')
-    register(name, email)
-    navigate('/trainee')
+    setBusy(true)
+    try {
+      const user = await register(name, email, password)
+      navigate(`/${user.role}`)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setBusy(false)
+    }
   }
 
   return (
@@ -79,7 +87,7 @@ function Register() {
           </p>
         )}
 
-        <button type="submit" className="btn-crow mt-2">
+        <button type="submit" disabled={busy} className="btn-crow mt-2 disabled:opacity-60">
           {t('register.submit')}
         </button>
 

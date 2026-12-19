@@ -109,6 +109,8 @@ export const translations = {
     'admin.activate': 'Activate',
     'admin.roleOf': 'Role of {name}',
     'admin.coachOf': 'Coach of {name}',
+    'time.never': 'Never synced',
+    'admin.actionError': 'Could not save that change. Try again.',
 
     'state.errorTitle': 'The ravens lost the trail',
     'state.errorBody': 'Something went wrong while loading. Try again.',
@@ -229,6 +231,8 @@ export const translations = {
     'admin.activate': 'تفعيل',
     'admin.roleOf': 'دور {name}',
     'admin.coachOf': 'مدرب {name}',
+    'time.never': 'لم تتم المزامنة',
+    'admin.actionError': 'تعذّر حفظ التغيير. حاول مرة أخرى.',
 
     'state.errorTitle': 'ضاع أثر الغربان',
     'state.errorBody': 'حدث خطأ أثناء التحميل. حاول مرة أخرى.',
