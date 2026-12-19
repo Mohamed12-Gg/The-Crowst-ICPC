@@ -25,7 +25,17 @@ function simulate(data, empty) {
   })
 }
 
-export const getTopics = () => simulate(mockTopics, [])
+const mockStats = (() => {
+  const solved = mockTopics.reduce((sum, t) => sum + t.solved, 0)
+  const attempts = mockTopics.reduce((sum, t) => sum + t.attempted, 0)
+  return { solved, attempts, successRate: attempts ? Math.round((solved / attempts) * 1000) / 10 : 0 }
+})()
+
+export const getTopics = () =>
+  simulate(
+    { stats: mockStats, topics: mockTopics },
+    { stats: { solved: 0, attempts: 0, successRate: 0 }, topics: [] },
+  )
 export const getPlan = () =>
   simulate(
     { week: mockWeek, recommendations: mockRecommendations },

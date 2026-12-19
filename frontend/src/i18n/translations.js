@@ -25,6 +25,8 @@ export const translations = {
     'register.errorEmpty': 'Fill in all the fields.',
     'register.errorShort': 'Password must be at least 8 characters.',
     'register.errorMatch': 'Passwords do not match.',
+    'register.errorLong': 'Password must be at most 72 characters.',
+    'register.errorTooLong': 'One of the fields is too long.',
 
     'nav.dashboard': 'Dashboard',
     'nav.plan': 'Plan',
@@ -147,6 +149,8 @@ export const translations = {
     'register.errorEmpty': 'املأ جميع الحقول.',
     'register.errorShort': 'يجب ألا تقل كلمة المرور عن 8 أحرف.',
     'register.errorMatch': 'كلمتا المرور غير متطابقتين.',
+    'register.errorLong': 'يجب ألا تزيد كلمة المرور عن 72 حرفاً.',
+    'register.errorTooLong': 'أحد الحقول أطول من المسموح.',
 
     'nav.dashboard': 'لوحتي',
     'nav.plan': 'الخطة',

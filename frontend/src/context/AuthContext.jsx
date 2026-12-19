@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import {
+  UNAUTHORIZED_EVENT,
   login as apiLogin,
   logout as apiLogout,
   me as apiMe,
@@ -17,19 +18,22 @@ const ROLE_TO_UI = {
   coach: 'coach',
 }
 
-// Backend error codes -> something a person can read
+// Backend error codes -> something a person can read.
+// Unknown codes are never shown raw: they could leak internal details.
 const ERROR_TEXT = {
   bad_credentials: 'Wrong email or password.',
   missing_fields: 'Enter your email and password.',
+  fields_missing: 'Fill in all the fields.',
   weak_password: 'Password must be at least 8 characters.',
   email_taken: 'That email already has an account.',
+  bad_email: 'Enter a valid email address.',
+  bad_name: 'Enter your name.',
   not_authenticated: 'Sign in to continue.',
   invalid_token: 'Your session expired. Sign in again.',
   user_gone: 'That account no longer exists.',
   forbidden: 'You do not have access to this page.',
-  fields_missing: 'Fill in all the fields.',
-  bad_email: 'Enter a valid email address.',
-  bad_name: 'Enter your name.',
+  rate_limited: 'Too many attempts. Wait a few minutes and try again.',
+  network: 'Cannot reach the server. Check your connection and try again.',
 }
 
 function toUser(apiUser) {
@@ -45,7 +49,9 @@ function toUser(apiUser) {
 }
 
 function messageOf(error) {
-  const code = error?.body?.error ?? error?.message
+  if (error?.status === 429) return ERROR_TEXT.rate_limited
+  if (error instanceof TypeError) return ERROR_TEXT.network
+  const code = error?.body?.error
   return ERROR_TEXT[code] ?? 'Something went wrong. Try again.'
 }
 
@@ -72,10 +78,18 @@ export function AuthProvider({ children }) {
     }
   }, [])
 
+  // If the session dies while the person is using the app (expired token,
+  // deleted account), the API client fires this event and we sign out locally.
+  useEffect(() => {
+    const onUnauthorized = () => setUser(null)
+    window.addEventListener(UNAUTHORIZED_EVENT, onUnauthorized)
+    return () => window.removeEventListener(UNAUTHORIZED_EVENT, onUnauthorized)
+  }, [])
+
   // Resolves with the signed-in user, throws with a readable message on failure.
   async function login(email, password) {
     try {
-      const apiUser = await apiLogin(email, password)
+      const apiUser = await apiLogin(email.trim(), password)
       const next = toUser(apiUser)
       setUser(next)
       return next
@@ -87,7 +101,7 @@ export function AuthProvider({ children }) {
   // Sign-up always creates a trainee; the backend decides that, not the form.
   async function register(name, email, password) {
     try {
-      const apiUser = await apiSignup(email, password, name)
+      const apiUser = await apiSignup(email.trim(), password, name.trim())
       const next = toUser(apiUser)
       setUser(next)
       return next

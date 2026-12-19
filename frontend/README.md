@@ -1,16 +1,37 @@
-# React + Vite
+# The Crows: frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + Vite + Tailwind. Talks to the Crowst backend through `/api`.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+    npm install
+    npm run dev        # http://localhost:5173, /api is proxied to localhost:3000
 
-## React Compiler
+The backend must be running first (see the root README).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Scripts
 
-## Expanding the Oxlint configuration
+- `npm run dev`: dev server
+- `npm run build`: production build into `dist/`
+- `npm run preview`: serve the production build locally
+- `npm run lint`: Oxlint
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Production
+
+Serve `dist/` and `/api` from the SAME origin (nginx). Leave `VITE_API_URL`
+unset so the app calls `/api` on its own origin. See `nginx.example.conf`.
+
+## Structure
+
+- `src/pages`: one file per screen (lazy loaded)
+- `src/components`: shared pieces (layout, chart, fields)
+- `src/api/client.js`: the only place that talks to the backend
+- `src/context`: auth and language state
+- `src/i18n/translations.js`: English and Arabic text
+
+## Security notes
+
+- The session lives in an HttpOnly cookie. No token is stored in the browser.
+- Route guards only shape the UI. Real authorization is enforced by the backend.
+- Sign-up always creates a trainee. Coach and admin accounts come from an admin.
+- Unknown backend error codes are never shown raw to the user.
