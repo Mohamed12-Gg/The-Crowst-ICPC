@@ -5,24 +5,38 @@ import { useLang } from '../context/LanguageContext.jsx'
 import AuthLayout from '../components/AuthLayout.jsx'
 import Field from '../components/Field.jsx'
 
+// Same limits the backend enforces (password max is bcrypt's 72 byte limit)
+const MAX_NAME = 100
+const MAX_EMAIL = 254
+const MAX_PASSWORD = 72
+
 function Register() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirm, setConfirm] = useState('')
   const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
   const { register } = useAuth()
   const { t } = useLang()
   const navigate = useNavigate()
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
-    if (!name || !email || !password || !confirm) {
+    if (!name.trim() || !email.trim() || !password || !confirm) {
       setError('register.errorEmpty')
+      return
+    }
+    if (name.length > MAX_NAME || email.length > MAX_EMAIL) {
+      setError('register.errorTooLong')
       return
     }
     if (password.length < 8) {
       setError('register.errorShort')
+      return
+    }
+    if (password.length > MAX_PASSWORD) {
+      setError('register.errorLong')
       return
     }
     if (password !== confirm) {
@@ -30,8 +44,15 @@ function Register() {
       return
     }
     setError('')
-    register(name, email)
-    navigate('/trainee')
+    setBusy(true)
+    try {
+      const user = await register(name, email, password)
+      navigate(`/${user.role}`)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setBusy(false)
+    }
   }
 
   return (
@@ -75,11 +96,11 @@ function Register() {
 
         {error && (
           <p role="alert" className="border-s-2 border-ash ps-3 text-sm text-bone">
-            {t(error)}
+            {error.includes('.') && !error.includes(' ') ? t(error) : error}
           </p>
         )}
 
-        <button type="submit" className="btn-crow mt-2">
+        <button type="submit" disabled={busy} className="btn-crow mt-2 disabled:opacity-60">
           {t('register.submit')}
         </button>
 

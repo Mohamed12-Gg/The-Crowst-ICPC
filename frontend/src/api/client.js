@@ -1,19 +1,31 @@
 // frontend/src/api/client.js
-// Real API client for the Crowst backend. Same exported names and same shapes
-// as api/mock.js, so the pages do not change: only the import path does.
-// The backend must be running; set VITE_API_URL if it is not on localhost:3000.
+// Real API client for the Crowst backend.
+// In dev, Vite proxies /api to the backend (see vite.config.js). In production,
+// nginx serves the site and /api from the same origin. Set VITE_API_URL only if
+// the API lives somewhere else.
 
-const BASE = (import.meta.env?.VITE_API_URL || 'http://localhost:3000').replace(/\/$/, '');
+const BASE = (import.meta.env?.VITE_API_URL ?? '').replace(/\/$/, '');
+
+// Fired when a request that needs a session comes back 401 (expired or revoked)
+export const UNAUTHORIZED_EVENT = 'crowst:unauthorized';
 
 async function request(path, options = {}) {
   const res = await fetch(`${BASE}${path}`, {
+    ...options,
     credentials: 'include', // sends the login cookie
     headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
-    ...options,
   });
   const text = await res.text();
-  const body = text ? JSON.parse(text) : null;
+  let body = null;
+  try {
+    body = text ? JSON.parse(text) : null;
+  } catch {
+    // not JSON (for example an HTML error page from a proxy): leave body null
+  }
   if (!res.ok) {
+    if (res.status === 401 && !path.startsWith('/api/auth/')) {
+      window.dispatchEvent(new Event(UNAUTHORIZED_EVENT));
+    }
     const err = new Error(body?.error || `HTTP ${res.status}`);
     err.status = res.status;
     err.body = body;
@@ -21,6 +33,20 @@ async function request(path, options = {}) {
   }
   return body;
 }
+
+// Codeforces tag -> the topic name the UI translates
+const TOPIC_LABELS = {
+  dp: 'Dynamic Programming',
+  graphs: 'Graphs',
+  'number theory': 'Number Theory',
+  trees: 'Trees',
+  strings: 'Strings',
+  'binary search': 'Binary Search',
+  greedy: 'Greedy',
+  math: 'Math',
+  implementation: 'Implementation',
+};
+const topicName = (tag) => TOPIC_LABELS[tag] ?? tag;
 
 // ---------- auth ----------
 export const login = (email, password) =>
@@ -34,43 +60,52 @@ export const logout = () => request('/api/auth/logout', { method: 'POST' });
 export const me = () => request('/api/auth/me').then((r) => r.user);
 
 // ---------- trainee ----------
-// mock shape: [{ name, solved, attempted, weakness }]
+// shape: { stats: { solved, attempts, successRate }, topics: [{ name, solved, attempted, weakness }] }
 export async function getTopics() {
   const d = await request('/api/me/dashboard');
-  return (d.weakness || []).map((w) => ({
-    name: w.tag,
-    solved: w.solved,
-    attempted: w.tried,
-    weakness: w.score,
-  }));
+  return {
+    stats: {
+      solved: d.stats?.solved ?? 0,
+      attempts: d.stats?.attempts ?? 0,
+      successRate: d.stats?.success_rate ?? 0,
+    },
+    topics: (d.weakness || []).map((w) => ({
+      name: topicName(w.tag),
+      solved: w.solved,
+      attempted: w.tried,
+      weakness: w.score,
+    })),
+  };
 }
 
-// mock shape: { week: [{ day, focus, problems }], recommendations: [{ contestId, index, name, tag, rating }] }
+// shape: { week: [{ day, focus, problems: number }], recommendations: [{ contestId, index, name, tag, rating }] }
 export async function getPlan() {
   const p = await request('/api/me/plan');
   const recommendations = (p.problems || []).map((prob) => {
     const [contestId, index] = String(prob.key).split('-');
+    const tags = prob.tags || [];
     return {
       contestId: Number(contestId),
       index,
       name: prob.name,
-      tag: prob.tags?.[0] || '',
+      tag: topicName(tags.find((tag) => TOPIC_LABELS[tag]) ?? tags[0] ?? ''),
       rating: prob.rating ?? 0,
     };
   });
+  const topics = (p.topics || []).map((x) => topicName(typeof x === 'string' ? x : x.tag));
   // spread the recommendations over a seven day week, weakest topic first
-  const days = ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+  const days = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
   const perDay = Math.ceil(recommendations.length / 7) || 1;
   const week = days.map((day, i) => ({
     day,
-    focus: p.topics?.[i % (p.topics?.length || 1)] || '',
-    problems: recommendations.slice(i * perDay, (i + 1) * perDay),
+    focus: topics.length ? topics[i % topics.length] : '',
+    problems: recommendations.slice(i * perDay, (i + 1) * perDay).length,
   }));
   return { week, recommendations };
 }
 
 // ---------- coach ----------
-// mock shape: [{ id, name, handle, solvedWeek, lastActiveDays, weakest }]
+// shape: [{ id, name, handle, solvedWeek, lastActiveDays, weakest }]
 export async function getTeam() {
   const { trainees } = await request('/api/trainer/trainees');
   return trainees.map((t) => ({
@@ -81,7 +116,7 @@ export async function getTeam() {
     lastActiveDays: t.last_sync_at
       ? Math.floor((Date.now() - new Date(t.last_sync_at).getTime()) / 86400000)
       : null,
-    weakest: t.weakest?.[0]?.tag || '',
+    weakest: topicName(t.weakest?.[0]?.tag || ''),
   }));
 }
 
@@ -89,7 +124,7 @@ export async function getTeam() {
 const ROLE_TO_UI = { super_admin: 'admin', trainer: 'coach', trainee: 'trainee' };
 const ROLE_TO_API = { admin: 'super_admin', coach: 'trainer', trainee: 'trainee' };
 
-// mock shape: [{ id, name, email, role, status, coachId }]
+// shape: [{ id, name, email, role, status, coachId }]
 export async function getUsers() {
   const { users } = await request('/api/admin/users');
   return users.map((u) => ({

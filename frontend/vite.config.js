@@ -9,4 +9,8 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react(), tailwindcss()],
+  server: {
+    // In dev, /api goes to the backend: same origin, so the login cookie just works
+    proxy: { '/api': 'http://localhost:3000' },
+  },
 })
