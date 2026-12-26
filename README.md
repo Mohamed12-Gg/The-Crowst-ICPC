@@ -1,4 +1,4 @@
-# The Crowst ICPC — backend
+# The Crowst BATU ICPC 
 
 Working backend for the BATU Judge hackathon build. Express, JWT in an HttpOnly cookie, SQLite through better-sqlite3 so it runs with zero setup on Node 20 or newer. The SQL is plain and moves to Postgres without touching the routes.
 
